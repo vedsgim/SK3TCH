@@ -3,8 +3,7 @@
 **a pocket beat maker for retro gaming handhelds**
 
 SK3TCH is a sample-driven pocket beat maker for the Trimui Brick. It runs on Knulli.
-No computer. No DAW. No wifi. Just you, an SD card full of WAVs,
-and some time to kill.
+No distractions. Just you, an SD card full of WAVs, and some time to kill.
 
 Load a sample. Chop it. Stretch it to tempo. Sequence it. Layer
 drums. Drop an 808 bass. Dial in the FX. Then jam with punch FX
@@ -20,6 +19,8 @@ The whole thing fits in your pocket.
 - FX automation sequencer lane
 - Phase vocoder time stretch, background-cached
 - Pattern clone for instant variations
+- Record via USB audio interface or built-in mic
+- Import samples wirelessly from your phone
 - Colour themes with custom theme support
 
 ---

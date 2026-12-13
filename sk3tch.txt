@@ -1,6 +1,6 @@
 
 ===========================================================================
-                                                              issue 001
+                                                              issue 002
   ___ _  _____  ___  _  _
  / __| |/ /_  )/ __|| || |
  \__ \ ' < / /| (__ | __ |
@@ -62,10 +62,12 @@
     D-pad              navigate / adjust values
     B (hold) + D-pad   modify selected parameter
     A                  play / stop
-    Y                  loop toggle / punch FX modifier
-    X                  record / punch FX modifier
+    Y                  loop toggle / punch FX bank 2
+    X                  punch FX bank 1
     L1 / R1            switch slots (1-8)
-    L2 + R2            cycle colour theme
+    L2                 arm / record / import sample
+    R2                 mutes
+    Select             cycle colour theme
     Menu               quit
 
   Everything else is context-sensitive. The screen tells you
@@ -197,7 +199,7 @@
   ----
 
   The last field on the SELECT row is TUNE — a per-slot semitone
-  root offset from -12 to +12. Navigate past MUTE to reach it.
+  root offset from -12 to +12 semitones. Navigate past MUTE to reach it.
 
     B + up/down    ......  coarse (steps of 4)
     B + left/right ......  fine (steps of 1)
@@ -498,8 +500,8 @@
     DRIVE  ....  saturation amount — warmth and grit
     ATTACK ....  attack time at the front of the note (ms)
     DROP  .....  pitch drop in semitones over the decay
-    TUNE  .....  semitone offset from C2 (-36 to +91) — quick retune
-                 without changing PITCH directly; on the SELECT row
+    TUNE  .....  semitone offset ±12 — quick retune without changing
+                 PITCH directly; on the SELECT row
 
   PITCH sets where the 808 lives. Low notes (30-45) are sub bass.
   Mid notes (50-65) cut through more. High notes are more of a
@@ -660,29 +662,29 @@
 
   This is where SK3TCH becomes an instrument.
 
-  X + D-PAD  (main punch FX)
-  --------------------------
+  X + D-PAD  (punch FX bank 1)
+  -----------------------------
 
     X + Up    .......  TAPE STOP — wind-down stop on all slots
     X + Down  .......  HALFTIME — active slot drops to half speed
     X + Left  .......  LPF SWEEP — low-pass filter closes down
     X + Right .......  SCATTER — randomises step playback per bar
 
-  Y + D-PAD  (mutes)
-  ------------------
+  Y + D-PAD  (punch FX bank 2)
+  -----------------------------
 
-    Y + Up    .......  GLOBAL MUTE — silence everything (held)
-    Y + Right .......  SOLO — solo the current slot (held)
-    Y + Left  .......  MUTE GROUP A — toggle (latches)
-    Y + Down  .......  MUTE GROUP B — toggle (latches)
+    Y + Up    .......  REVERSE — active slot plays backwards
+    Y + Down  .......  DOUBLE TIME — active slot at double speed
+    Y + Left  .......  HPF SWEEP — high-pass filter opens up
+    Y + Right .......  STUTTER — loops a short buffer of the slot
 
-  LT + D-PAD  (secondary punch FX)
-  ---------------------------------
+  R2 + D-PAD  (mutes)
+  --------------------
 
-    LT + Up    ......  REVERSE — active slot plays backwards
-    LT + Down  ......  DOUBLE TIME — active slot at double speed
-    LT + Left  ......  HPF SWEEP — high-pass filter opens up
-    LT + Right ......  STUTTER — loops a short buffer of the slot
+    R2 + Up    ......  GLOBAL MUTE — silence everything (held)
+    R2 + Right ......  SOLO — solo the current slot (held)
+    R2 + Left  ......  MUTE GROUP A — toggle (latches)
+    R2 + Down  ......  MUTE GROUP B — toggle (latches)
 
   PERFORMANCE APPROACH
   --------------------
@@ -808,24 +810,40 @@
   0x0D  RECORDING
 ===========================================================================
 
-  SK3TCH can record audio directly into a slot when an audio
-  interface is connected to the Brick's USB-C OTG port.
+  SK3TCH records audio directly into the active slot. Two ways
+  to record — via USB audio interface or the Brick's internal mic.
+  The source is chosen automatically at arm time.
 
-  Press X to arm (the rec indicator appears). Press X again or
-  trigger a step to start capturing. Press X to stop.
+  RECORDING
+  ---------
 
-  The recording saves immediately as a WAV:
-  /userdata/roms/ports/SK3TCH/samples/sample01.wav
+  Tap L2 to arm. The rec indicator appears. Press L2 again to
+  start capturing, release L2 to stop.
 
-  It loads directly into the active slot. Trim and sequence it
-  the same as any other sample.
+  Connect a USB audio interface to the OTG port and SK3TCH uses
+  it. No interface? The internal mic kicks in automatically.
+
+  The recording loads directly into the active slot. Trim and
+  sequence it the same as any other sample.
+
+  IMPORTING
+  ---------
+
+  To import a sample hold L2 for about half a second — a QR code
+  appears on screen. Scan it with your phone to open a
+  transfer page. Drop a WAV onto it and the file loads into the
+  active slot once it arrives.
+
+  The Brick and your phone need to be on the same WiFi network.
+
+  Press L2 to cancel and return.
 
 
 ===========================================================================
   0x0E  THEMES
 ===========================================================================
 
-  SK3TCH ships with a set of colour themes. Press L2 + R2 to cycle
+  SK3TCH ships with a set of colour themes. Press Select to cycle
   forward. The theme name flashes on screen when you switch. Your
   choice saves automatically and persists across sessions.
 
@@ -860,7 +878,8 @@
 
     A                   play / stop
     Y                   loop toggle
-    X                   arm/start recording
+    L2 (tap)            arm / start / stop recording
+    L2 (hold ~0.5s)     import sample
     B tap (FILE row)    open file browser
     B tap (FILE row)    hold B + left/right to switch inst type
     B (hold) + D-pad    adjust selected parameter
@@ -901,7 +920,7 @@
   THEMES
   ------
 
-    L2 + R2             cycle to next colour theme
+    Select              cycle to next colour theme
 
   PUNCH FX
   --------
@@ -910,14 +929,14 @@
     X + Down            halftime
     X + Left            LPF sweep
     X + Right           scatter
-    Y + Up              global mute (held)
-    Y + Right           solo current slot (held)
-    Y + Left            mute group A (latch)
-    Y + Down            mute group B (latch)
-    LT + Up             reverse
-    LT + Down           double time
-    LT + Left           HPF sweep
-    LT + Right          stutter
+    Y + Up              reverse
+    Y + Down            double time
+    Y + Left            HPF sweep
+    Y + Right           stutter
+    R2 + Up             global mute (held)
+    R2 + Right          solo current slot (held)
+    R2 + Left           mute group A (latch)
+    R2 + Down           mute group B (latch)
 
   STEP PARAMETERS (hold B in grid, up/down to cycle)
   ---------------------------------------------------
